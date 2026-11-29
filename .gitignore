@@ -20,3 +20,9 @@ backup/*.zip
 # Uncomment to stop committing trained models and results:
 # models/*.joblib
 # results/
+# Other virtual environments, local env files, and editor settings
+venv/
+env/
+.env
+.vscode/
+.idea/

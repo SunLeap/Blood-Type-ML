@@ -22,7 +22,7 @@ RISK_STYLE = {
     "Medium": ("#b7791f", "#fff6e0", "● MEDIUM RISK - NOTICE", "Forecast coverage 80-100%: monitor inventory."),
     "Low": ("#2e7d32", "#e8f5e9", "✓ LOW RISK", "Forecast coverage at or above 100%."),
 }
-PRIMARY = "Zhejiang (primary research dataset)"
+PRIMARY = "Zhejiang_blood_donation"
 UPLOAD = "Upload a compatible CSV"
 
 
@@ -68,7 +68,7 @@ def models_ready(paths: ProjectPaths) -> bool:
 # Sidebar: dataset and model selection
 # ---------------------------------------------------------------------------
 st.title("🩸 Blood Shortage Risk Prediction")
-st.caption("ITM-390 university research prototype • Zhejiang, China • Not real-time clinical decision support")
+st.caption("ITM-390 University Research Prototype • Zhejiang, China")
 
 st.sidebar.header("1. Dataset")
 runs = saved_runs()
@@ -168,12 +168,12 @@ except Exception as exc:
 high_recall = alert_mode.startswith("High")
 risk_col = "predicted_risk_high_recall_mode" if high_recall else "predicted_risk"
 st.markdown(f"**Dataset:** {dataset_label}  \n**Models:** classifier = {prediction.classifier.iloc[0]}, "
-            f"regressor = {prediction.regressor.iloc[0]} (from `{model_paths.models_dir.relative_to(DEFAULT_PATHS.models_dir.parent)}`)")
+            f"regressor = {prediction.regressor.iloc[0]}")
 
 # ---------------------------------------------------------------------------
 # Section 1: model predictions
 # ---------------------------------------------------------------------------
-st.header("🔮 Machine-learning forecast (prediction, not an observation)")
+st.header("🔮 Machine-Learning Forecast ")
 st.caption(f"Last recorded week: {prediction.last_observed_week.max().date()} → forecast week: "
            f"{prediction.forecast_week.max().date()}. The forecast is for the week after the final observation, "
            "not the current calendar week.")
@@ -216,7 +216,7 @@ with st.expander("Forecast table"):
 # ---------------------------------------------------------------------------
 # Section 2: observed history
 # ---------------------------------------------------------------------------
-st.header("📊 Observed historical data (actual records, no predictions)")
+st.header("📊 Observed historical data (Actual records, No Predictions)")
 history = processed if chosen == "All" else processed[processed.blood_type == chosen]
 if chosen == "All":
     weekly = history.groupby("date", as_index=False)[["demand", "supply", "collected"]].sum(min_count=1)
